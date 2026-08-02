@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamShieldAI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:linear-gradient(135deg,#0f172a,#2563eb);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    padding:30px;
+}
+
+textarea{
+    resize:none;
+}
+
+h1{
+    color:#0d6efd;
+    font-weight:bold;
+}
+
+.btn-primary{
+    width:100%;
+    font-size:18px;
+    border-radius:10px;
+}
+
+.result{
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card col-md-7">
+
+<h1 class="text-center text-primary">
+🛡 ScamShieldAI
+</h1>
+
+<h4 class="text-center mb-3">
+AI-Powered Scam Detection System
+</h4>
+
+<p class="text-center text-muted">
+Detect scam SMS and email messages instantly using Machine Learning.
+Protect yourself from phishing, fraud, and fake messages.
+</p>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<textarea
+class="form-control"
+name="message"
+rows="6"
+placeholder="Paste any SMS or Email here..."
+required></textarea>
+
+</div>
+
+<button class="btn btn-primary">
+🔍 Analyze Message
+</button>
+
+</form>
+
+{% if result %}
+<div class="result">
+    {{ result }}
+</div>
+{% endif %}
+
+<hr>
+
+<div class="text-center">
+
+<a href="/login" class="btn btn-success me-2">
+Login
+</a>
+
+<a href="/register" class="btn btn-warning">
+Register
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
